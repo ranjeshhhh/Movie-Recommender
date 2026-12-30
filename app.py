@@ -78,22 +78,27 @@ st.markdown("""
 # ---------------- LOAD DATA ----------------
 
 @st.cache_data
-@st.cache_data
 def load_data():
 
     with open("data/movies.pkl", "rb") as file:
-        movies = pickle.load(file)
+        movies_data = pickle.load(file)
 
-    similarity = load_npz("data/similarity.npz")
+    similarity_data = load_npz("data/similarity.npz")
 
-    movies = movies.reset_index(drop=True)
+    movies_data = movies_data.reset_index(drop=True)
 
-    if len(movies) != similarity.shape[0]:
+    if len(movies_data) != similarity_data.shape[0]:
         raise ValueError("Movies and similarity matrix do not match!")
 
-    return movies, similarity
+    return movies_data, similarity_data
 
 
+try:
+    movies, similarity = load_data()
+
+except Exception as e:
+    st.error(f"Unable to load movie data: {e}")
+    st.stop()
 # ---------------- RECOMMENDATION FUNCTION ----------------
 
 def recommend(movie):
